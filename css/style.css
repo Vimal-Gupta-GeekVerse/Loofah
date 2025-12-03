@@ -1,0 +1,639 @@
+/* Font Families */
+ :root {
+    --color-bg-cream: #EEEBE1;
+    --color-bg-dark-beige: #E7E3D7;
+    --color-text-moss: #5D715B;
+    --color-accent-straw: #5a7c34;
+    --color-leaf-light: #A0A384;
+    --color-leaf-dark: #5D715B;
+}
+
+body {
+    background-color: var(--color-bg-cream);
+    color: var(--color-text-moss);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden !important; /* Prevent horizontal scroll from animations */
+    margin: 0;
+}
+
+
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+}
+img {
+  width: 100%;
+}
+
+.display-2 {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-weight: 500;
+  font-size: clamp(2.25rem, 2rem + 2vw, 4rem);   /* ~36px–64px */
+  margin-bottom: 24px;
+}
+.display-2 span{
+  color: var(--primary-color);
+}
+
+.secH {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-weight: 600;
+  font-size: clamp(24px, 1.25rem + 1.8vw, 46px); 
+  margin-bottom: 30px;
+}
+.thirdH {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-weight: 600;
+  font-size: clamp(22px, 1rem + 1.5vw, 34px); 
+  margin: 0 0 20px;
+}
+
+.fourthH {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-weight: 600;
+  font-size: clamp(20px, 0.8rem + 1.2vw, 24px); 
+}
+.fifthH {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-weight: 600;
+  font-size: clamp(18px, 0.8rem + 1vw, 20px); 
+}
+
+.subHeading{
+  font-weight: 400;
+  display: inline-block;
+  text-transform: uppercase;
+}
+
+
+h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* --- PLACEHOLDER SHAPES --- */
+.shape-loofah {
+    width: 400px;
+    /* Creating a loofah texture look with CSS gradients */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10; /* Must be above text */
+    position: relative;
+}
+
+
+.shape-leaf {
+    width: 40px;
+    height: 40px;
+    transform: rotate(45deg);
+    position: absolute;
+    opacity: 0.8;
+    z-index: 5;
+}
+
+.leaf-1 {
+  width: 60px;
+}
+.leaf-2 {
+  width: 70px;
+}
+.leaf-4 {
+  width: 70px;
+}
+
+/* --- NAV --- */
+.navbar {
+    background: transparent;
+    padding: 1.5rem 0;
+}
+.navbar-brand {
+    color: var(--color-text-moss);
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+/* --- SECTION 1: HERO --- */
+.hero-section {
+    height: 100vh;
+    min-height: 550px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    background: url('../image/BannerImage.webp') center/cover no-repeat;
+}
+
+.hero-loofah-container {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    z-index: 20;
+    position: relative;
+}
+
+/* --- SECTION 2: ORIGIN --- */
+.origin-section {
+    background-color: var(--color-bg-dark-beige);
+    padding: 100px 0;
+}
+
+.origin-img-box {
+    border-radius: 16px;
+    aspect-ratio: 5/3;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.origin-img-box img{
+  height: 100%;
+  object-fit: cover;
+}
+
+.IconList li{
+display: flex;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+row-gap: 8px;
+}
+.listIcon{
+  height: 60px;
+  width: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  font-size: 34px;
+  background-color: #a0a38442;
+}
+
+/* --- SECTION 3: ROTATING FEATURES (Pinned) --- */
+.features-section {
+    height: 100vh; /* Visual height */
+    min-height: 480px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: url('../image/LoofahCenterBack.webp') center/cover no-repeat;
+    overflow: hidden;
+}
+
+.features-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* The Text behind the loofah */
+.feature-text-group {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between; /* Text on left and right */
+    align-items: center;
+    opacity: 0; /* Hidden by default */
+    pointer-events: none;
+    z-index: 1; /* Behind loofah */
+    padding: 0 50px;
+}
+
+.text-left { text-align: right; width: 34%; }
+.text-right { text-align: left; width: 34%; }
+
+
+.useCase{
+  background-color: var(--color-text-moss);
+  color: var(--color-bg-dark-beige);
+}
+.useCase .iconify{
+  color: var(--color-bg-cream);
+}
+
+/* --- SECTION 4: REVIEWS --- */
+
+.review-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+}
+
+.productsOptions img{
+  border-radius: 16px;
+}
+
+
+
+.adventureSwiper .swiper-slide {
+  flex: 0 0 auto;   /* keep Swiper behavior */
+  width: 100%;      /* each slide uses fraction from JS */
+  max-width: 100%;
+}
+
+
+.swipperWrap{
+  padding: 0 50px;
+}
+
+
+.adventure-trips{
+  background-color: var(--color-bg-dark-beige);
+} 
+   
+
+.adventure-button-next,
+.adventure-button-prev {
+  top: 50%;
+  height: 40px;
+  width: 40px;
+  transform: translateY(-50%);
+  background-color: rgba(0,0,0,0.5);
+  color: #fff;
+  border-radius: 50%;
+  margin-top: 0;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.adventure-button-next:after, .adventure-button-prev:after {
+  font-size: 22px;
+}
+
+.adventure-button-next:hover, .adventure-button-prev:hover {
+    background-color: rgba(0, 0, 0, 0.712);
+}
+
+
+
+/* --- FOOTER --- */
+footer {
+    background-color: var(--color-text-moss);
+    color: var(--color-bg-cream);
+    padding: 60px 0;
+    text-align: center;
+}
+.contactsLiks{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin-top: 16px;
+  gap: 8px 24px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.footerLinks{
+  color: var(--color-bg-dark-beige);
+  transition: color 0.3s ease-in-out;
+}
+.footerLinks .iconify{
+  font-size: 24px;
+}
+.footerLinks:hover{
+  color: white;
+}
+
+.btn-primary-custom {
+    background-color: var(--color-accent-straw);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.btn-primary-custom:hover {
+    background-color: var(--color-text-moss);
+    transform: translateY(-2px);
+    color: white;
+    
+}
+
+.copyRight b{
+  color: #eeebe1;
+}
+.copyRight b:hover{
+  color: #ffffff;
+}
+
+
+/* --- MOBILE TWEAKS --- */
+@media (max-width: 768px) {
+    .hero-title { font-size: 2.5rem; }
+    .feature-text-group { 
+        flex-direction: column; 
+        gap: 265px; /* Space text top and bottom instead of left/right */
+    }
+    .text-left, .text-right { text-align: center; width: 100%; }
+    .shape-loofah { width: 250px; }
+    .feature-text-group p{
+      margin-bottom: 0;
+    }
+    
+}
+
+
+
+
+.dropdown-item,
+.fifthH,
+.fourthH {
+  text-transform: capitalize;
+}
+
+.miniHeader{
+  background-color: var(--primary-color);
+  padding: 4px 0;
+}
+.miniHeader .container>.row{
+  align-items: center;
+  justify-content: space-between;
+}
+.topheadLinks{
+  display: flex;
+  gap: 24px;
+}
+.topheadLinks a{
+  display: inline-block;
+  color: #ffffff;
+  transition: color 0.3s ease-in-out;
+}
+.topheadLinks a i{
+  margin-right: 4px;
+}
+.topheadSocial a{
+  display: inline-block;
+  color: #ffffff;
+  font-size: 24px;
+  margin-left: 8px;
+  transition: color 0.3s ease-in-out;
+}
+.topheadLinks a:hover,.topheadSocial a:hover{
+  color: var(--black);
+}
+
+
+.wrapheder{
+  min-height: 72.86px;
+}
+
+header{
+  position: absolute;
+  z-index: 1055;
+  width: 100%;
+}
+
+/* Navbar Styling */
+.mynavbar {
+  padding: 8px 0;
+  background-color: #ffffff !important;
+  backdrop-filter: blur(6px);
+}
+
+.bg-light {
+  background-color: #ffffff5e !important;
+}
+
+.container-fluid{
+  max-width: 1920px;
+}
+header .container-fluid{
+  padding: 0 60px;
+}
+.container-fluid.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#simple-list-example{
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+
+.navMenu .navLi {
+  position: relative;
+  list-style: none;
+  background-color: var(--color-bg-dark-beige);
+}
+
+.navMenu {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 250px;
+    height: 100vh ;
+    background: var(--color-bg-cream);
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.089);
+    flex-direction: column;
+    padding-top: 60px;
+    padding-left: 20px;
+    padding-right: 20px;
+    transition: right 0.4s ease-in-out;
+  }
+
+  .navMenu.active {
+    right: 0;
+  }
+
+.navLink {
+  text-decoration: none;
+  color: var(--color-leaf-light);
+  font-weight: bold;
+  padding:8px;
+  display: block;
+  transition: color 0.3s ease-in-out;
+}
+
+.navLink::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold-gradient);
+    transition: width 0.3s ease;
+}
+
+.navLink:hover::after, .navLink.active::after {
+    width: 100%;
+}
+
+
+.navLink:hover{
+  color: var(--primaryText);
+}
+.navLink.active {
+  color: var(--primaryText);
+}
+.navLink svg{
+  transform: translateY(-2px);
+}
+
+.brandLogo{
+  display: inline-block;
+  padding-right: 10px;
+  width: 154px;
+}
+
+
+.dropdownList .navLink{
+  color: var(--lightGrey);
+  padding: 14px 20px;
+  display: block;
+  border-bottom: 1px solid var(--greyText);
+  background-color: transparent;
+  font-weight: 600;
+  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+.dropdownList .navLink:hover{
+  background-color: var(--section);
+  color: var(--primaryText);
+}
+
+/* Dropdown Styling */
+.dropdownList {
+  display: none;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--cardBack);
+  list-style: none;
+  min-width: 200px;
+  visibility: hidden;
+  padding: 0;
+  border-bottom: 4px solid var(--heighlightText);
+  box-shadow: 0 4px 18.3px 0 rgba(0, 0, 0, 0.13);
+}
+
+
+.navLi:hover .dropdownList {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Show dropdown when open */
+.dropdownList.open {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  position: static;
+  transform: translateY(0);
+}
+
+/* Ensure SVG has pointer-events to prevent it from triggering parent link */
+.navLi > a > svg {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+  .navToggle {
+    background: #ffffff65;
+    border-radius: 12px;
+    border: none;
+    color: var(--color-leaf-dark);
+    font-size: 24px;
+    cursor: pointer;
+    display: block;
+  }
+
+  .nav-close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+  }
+
+  .btn-nav-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--color-text-moss);
+    transform: rotate(45deg);
+  }
+
+
+
+.sticky-header {
+  position: fixed;
+  top: -112.48px;
+  width: 100%;
+  transition: top 0.5s;
+  animation: 0.5s ease-in-out both slideDown;
+}
+
+@keyframes slideDown {
+  0% {
+    position: fixed;
+    top: -112.48px;
+  }
+  100% {
+    position: fixed;
+    top: 0;
+  }
+}
+.headerAnimate {
+  animation: 0.5s ease-in-out both slideUp;
+}
+@keyframes slideUp {
+  0% {
+    top: 50.48px;
+    position: relative;
+  }
+  100% {
+    top: 0;
+  }
+}
+.sticky-header.visible {
+  top: 0;
+}
+
+
+.Call-fab-container,
+.fab-container {
+  position: fixed;
+  right: 24px;
+  z-index: 1000;
+  cursor: pointer;
+}
+
+
+.defaultPadding{
+  padding: 100px 0;
+}
+
+.fab-container {
+  bottom: 24px;
+}
+.Call-fab-container {
+  bottom: 94px;
+}
+
