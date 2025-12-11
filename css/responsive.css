@@ -1,7 +1,4 @@
 
-@media (max-width: 1399.98px) {
-  
-}
 @media (max-width: 1199.98px) {
 
   .leaf-5 {
@@ -13,30 +10,12 @@
 
 }
 
-@media (max-width: 1024.98px) {
-
-}
-
-@media screen and (device-width: 1024px) and (device-height: 600px) and (orientation: landscape) {
-
-
-}
 
 
 
 @media (max-width: 991.98px) {
 
 
-.navLink {
-  color: var(--primary-color);
-  padding: 12px 8px;
-}
-.navLink.active {
-  color: var(--black);
-}
-.navMenu {
-  gap: 4px;
-}
 
 .origin-img-box {
     aspect-ratio: 5/7;
@@ -65,40 +44,4 @@ header .container-fluid {
 
 }
 
-@media only screen and (max-height: 539.98px) {
-  /* #ca1.owl-carousel .item {
-    padding: 80px 12px;
-    height: unset;
-  }
-  #ca1.owl-carousel .item > .container {
-    position: relative;
-    left: unset;
-    top: unset;
-    right: unset;
-    transform: unset;
-    width: auto;
-  } */
-
-}
-
-@media only screen and (max-height: 539.98px) and (max-width: 1024px) {
-  /* #ca1.owl-carousel .item {
-    padding: 80px 12px;
-    height: unset;
-  }
-  #ca1.owl-carousel .item > .container {
-   position: relative;
-    left: unset;
-    top: unset;
-    right: unset;
-    transform: unset;
-    width: auto;
-  } */
-
-.mySwiper {
-      min-height: 400px;
-    }
-
-
-}
 
